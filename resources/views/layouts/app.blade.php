@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
+    <meta name="cart-add-url" content="{{ route('cart.add') }}">
     <title>@yield('title', 'ShopEase — Modern Online Store')</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -15,6 +16,10 @@
     @stack('styles')
 </head>
 <body>
+    @php
+        $navbarCartCount = array_sum(session('shopease_cart', []));
+    @endphp
+
     {{-- Navigation Bar --}}
     <nav class="navbar navbar-expand-lg sticky-top se-navbar py-3">
         <div class="container">
@@ -59,9 +64,9 @@
                 </form>
 
                 <div class="d-flex align-items-center gap-2 mt-2 mt-lg-0">
-                    <a href="{{ route('shop.index') }}" class="btn btn-light position-relative rounded-circle p-2 border" style="width:42px;height:42px;" title="Shopping Cart">
+                    <a href="{{ route('cart.index') }}" class="btn btn-light position-relative rounded-circle p-2 border {{ request()->routeIs('cart.*') ? 'border-primary text-primary' : '' }}" style="width:42px;height:42px;" title="Shopping Cart">
                         <i class="bi bi-cart3 fs-5"></i>
-                        <span id="cart-count-badge" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-primary">0</span>
+                        <span id="cart-count-badge" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-primary">{{ $navbarCartCount }}</span>
                     </a>
 
                     @guest
@@ -133,7 +138,7 @@
         <div id="shopeaseToast" class="toast align-items-center text-bg-dark border-0 rounded-4" role="alert" aria-live="assertive" aria-atomic="true">
             <div class="d-flex">
                 <div class="toast-body d-flex align-items-center gap-2">
-                    <i class="bi bi-check-circle-fill text-success"></i>
+                    <i id="shopeaseToastIcon" class="bi bi-check-circle-fill text-success"></i>
                     <span id="shopeaseToastMsg">Item updated</span>
                 </div>
                 <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
@@ -166,7 +171,7 @@
                         <li><a href="{{ route('shop.index') }}">All Products</a></li>
                         <li><a href="{{ route('home') }}#featured">Featured Products</a></li>
                         <li><a href="{{ route('home') }}#new-arrivals">New Arrivals</a></li>
-                        <li><a href="{{ route('home') }}#categories">Categories</a></li>
+                        <li><a href="{{ route('cart.index') }}">Shopping Cart</a></li>
                     </ul>
                 </div>
                 <div class="col-6 col-lg-3">

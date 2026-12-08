@@ -7,6 +7,7 @@ use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\OrderController;
 use App\Http\Controllers\Admin\ProductController;
 use App\Http\Controllers\Auth\AuthController;
+use App\Http\Controllers\CartController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ShopController;
 use Illuminate\Support\Facades\Route;
@@ -15,6 +16,17 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/shop', [ShopController::class, 'index'])->name('shop.index');
 Route::get('/products/{product:slug}', [ShopController::class, 'show'])->name('shop.show');
+
+// Shopping Cart Routes (Web + AJAX Fetch API)
+Route::prefix('cart')->name('cart.')->group(function (): void {
+    Route::get('/', [CartController::class, 'index'])->name('index');
+    Route::post('/add', [CartController::class, 'add'])->name('add');
+    Route::patch('/items/{product}', [CartController::class, 'update'])->name('update');
+    Route::delete('/items/{productId}', [CartController::class, 'remove'])
+        ->whereNumber('productId')
+        ->name('remove');
+    Route::delete('/clear', [CartController::class, 'clear'])->name('clear');
+});
 
 // Guest Authentication Routes
 Route::middleware('guest')->group(function (): void {
