@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <title>@yield('title', 'ShopEase — Modern Online Store')</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="{{ asset('css/shopease.css') }}" rel="stylesheet">
+</head>
+<body>
+    {{-- Navigation Bar --}}
+    <nav class="navbar navbar-expand-lg sticky-top se-navbar py-3">
+        <div class="container">
+            <a class="navbar-brand se-brand d-flex align-items-center gap-2" href="{{ route('home') }}">
+                <span class="se-brand-icon"><i class="bi bi-bag-heart-fill"></i></span>
+                <span>Shop<span class="se-gradient-text">Ease</span></span>
+            </a>
+
+            <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="mainNav">
+                <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-1">
+                    <li class="nav-item"><a class="nav-link se-nav-link active" href="{{ route('home') }}">Home</a></li>
+                    <li class="nav-item"><a class="nav-link se-nav-link" href="#featured">Shop</a></li>
+                    <li class="nav-item"><a class="nav-link se-nav-link" href="#categories">Categories</a></li>
+                    <li class="nav-item"><a class="nav-link se-nav-link" href="#about">About</a></li>
+                    <li class="nav-item"><a class="nav-link se-nav-link" href="#contact">Contact</a></li>
+                </ul>
+
+                <form class="se-search-wrap me-lg-3 my-2 my-lg-0" role="search" onsubmit="return false;">
+                    <i class="bi bi-search se-search-icon"></i>
+                    <input class="form-control se-search-input" type="search" placeholder="Search products..." aria-label="Search">
+                </form>
+
+                <div class="d-flex align-items-center gap-2 mt-2 mt-lg-0">
+                    <a href="#featured" class="btn btn-light position-relative rounded-circle p-2 border" style="width:42px;height:42px;" title="Shopping Cart">
+                        <i class="bi bi-cart3 fs-5"></i>
+                        <span id="cart-count-badge" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-primary">0</span>
+                    </a>
+                    <a href="#featured" class="btn btn-se-outline btn-sm px-3 py-2">Login</a>
+                    <a href="#featured" class="btn btn-se-primary btn-sm px-3 py-2">Register</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        @yield('content')
+    </main>
+
+    {{-- Toast Notification --}}
+    <div class="toast-container position-fixed bottom-0 end-0 p-3">
+        <div id="shopeaseToast" class="toast align-items-center text-bg-dark border-0 rounded-4" role="alert" aria-live="assertive" aria-atomic="true">
+            <div class="d-flex">
+                <div class="toast-body d-flex align-items-center gap-2">
+                    <i class="bi bi-check-circle-fill text-success"></i>
+                    <span id="shopeaseToastMsg">Item updated</span>
+                </div>
+                <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+            </div>
+        </div>
+    </div>
+
+    {{-- Footer --}}
+    <footer id="contact" class="se-footer mt-5">
+        <div class="container">
+            <div class="row g-4 pb-4 border-bottom border-secondary border-opacity-25">
+                <div class="col-lg-4">
+                    <div class="d-flex align-items-center gap-2 mb-3">
+                        <span class="se-brand-icon"><i class="bi bi-bag-heart-fill"></i></span>
+                        <span class="fs-4 fw-bold text-white">ShopEase</span>
+                    </div>
+                    <p class="small text-secondary mb-3">
+                        Modern online shopping built with Laravel 12, MySQL, Bootstrap 5, and Fetch API. Fast, secure, and mobile-friendly.
+                    </p>
+                    <div class="d-flex gap-2">
+                        <a href="#" class="se-social-btn" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+                        <a href="#" class="se-social-btn" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+                        <a href="#" class="se-social-btn" aria-label="Twitter"><i class="bi bi-twitter-x"></i></a>
+                        <a href="#" class="se-social-btn" aria-label="GitHub"><i class="bi bi-github"></i></a>
+                    </div>
+                </div>
+                <div class="col-6 col-lg-2">
+                    <h6 class="text-white fw-bold mb-3">Shop</h6>
+                    <ul class="list-unstyled small d-grid gap-2">
+                        <li><a href="#featured">Featured Products</a></li>
+                        <li><a href="#new-arrivals">New Arrivals</a></li>
+                        <li><a href="#categories">All Categories</a></li>
+                        <li><a href="#promo">Special Offers</a></li>
+                    </ul>
+                </div>
+                <div class="col-6 col-lg-3">
+                    <h6 class="text-white fw-bold mb-3">Customer Care</h6>
+                    <ul class="list-unstyled small d-grid gap-2">
+                        <li><a href="#">Track Your Order</a></li>
+                        <li><a href="#">Shipping &amp; Delivery</a></li>
+                        <li><a href="#">Returns &amp; Exchanges</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3">
+                    <h6 class="text-white fw-bold mb-3">Contact Us</h6>
+                    <ul class="list-unstyled small d-grid gap-2 text-secondary">
+                        <li><i class="bi bi-geo-alt me-2 text-primary"></i>Phnom Penh, Cambodia</li>
+                        <li><i class="bi bi-envelope me-2 text-primary"></i>support@shopease.local</li>
+                        <li><i class="bi bi-telephone me-2 text-primary"></i>+855 12 345 678</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="d-flex flex-column flex-sm-row justify-content-between align-items-center pt-4 small text-secondary">
+                <span>&copy; {{ date('Y') }} ShopEase Online Store. All rights reserved.</span>
+                <span>PHP {{ PHP_VERSION }} &middot; Laravel {{ app()->version() }}</span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{{ asset('js/shopease.js') }}"></script>
+</body>
+</html>
