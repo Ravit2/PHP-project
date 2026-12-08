@@ -12,6 +12,7 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
     <link href="{{ asset('css/shopease.css') }}" rel="stylesheet">
+    @stack('styles')
 </head>
 <body>
     {{-- Navigation Bar --}}
@@ -31,19 +32,34 @@
                     <li class="nav-item">
                         <a class="nav-link se-nav-link {{ request()->routeIs('home') ? 'active' : '' }}" href="{{ route('home') }}">Home</a>
                     </li>
-                    <li class="nav-item"><a class="nav-link se-nav-link" href="{{ route('home') }}#featured">Shop</a></li>
-                    <li class="nav-item"><a class="nav-link se-nav-link" href="{{ route('home') }}#categories">Categories</a></li>
-                    <li class="nav-item"><a class="nav-link se-nav-link" href="{{ route('home') }}#about">About</a></li>
-                    <li class="nav-item"><a class="nav-link se-nav-link" href="{{ route('home') }}#contact">Contact</a></li>
+                    <li class="nav-item">
+                        <a class="nav-link se-nav-link {{ request()->routeIs('shop.*') ? 'active' : '' }}" href="{{ route('shop.index') }}">Shop</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link se-nav-link" href="{{ route('home') }}#categories">Categories</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link se-nav-link" href="{{ route('home') }}#about">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link se-nav-link" href="#contact">Contact</a>
+                    </li>
                 </ul>
 
-                <form class="se-search-wrap me-lg-3 my-2 my-lg-0" role="search" onsubmit="return false;">
+                <form method="GET" action="{{ route('shop.index') }}" class="se-search-wrap me-lg-3 my-2 my-lg-0" role="search">
                     <i class="bi bi-search se-search-icon"></i>
-                    <input class="form-control se-search-input" type="search" placeholder="Search products..." aria-label="Search">
+                    <input
+                        class="form-control se-search-input"
+                        type="search"
+                        name="q"
+                        value="{{ request('q') }}"
+                        placeholder="Search products..."
+                        aria-label="Search products"
+                    >
                 </form>
 
                 <div class="d-flex align-items-center gap-2 mt-2 mt-lg-0">
-                    <a href="{{ route('home') }}#featured" class="btn btn-light position-relative rounded-circle p-2 border" style="width:42px;height:42px;" title="Shopping Cart">
+                    <a href="{{ route('shop.index') }}" class="btn btn-light position-relative rounded-circle p-2 border" style="width:42px;height:42px;" title="Shopping Cart">
                         <i class="bi bi-cart3 fs-5"></i>
                         <span id="cart-count-badge" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-primary">0</span>
                     </a>
@@ -147,19 +163,19 @@
                 <div class="col-6 col-lg-2">
                     <h6 class="text-white fw-bold mb-3">Shop</h6>
                     <ul class="list-unstyled small d-grid gap-2">
+                        <li><a href="{{ route('shop.index') }}">All Products</a></li>
                         <li><a href="{{ route('home') }}#featured">Featured Products</a></li>
                         <li><a href="{{ route('home') }}#new-arrivals">New Arrivals</a></li>
-                        <li><a href="{{ route('home') }}#categories">All Categories</a></li>
-                        <li><a href="{{ route('home') }}#promo">Special Offers</a></li>
+                        <li><a href="{{ route('home') }}#categories">Categories</a></li>
                     </ul>
                 </div>
                 <div class="col-6 col-lg-3">
                     <h6 class="text-white fw-bold mb-3">Customer Care</h6>
                     <ul class="list-unstyled small d-grid gap-2">
-                        <li><a href="#">Track Your Order</a></li>
-                        <li><a href="#">Shipping &amp; Delivery</a></li>
-                        <li><a href="#">Returns &amp; Exchanges</a></li>
-                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="{{ route('shop.index', ['in_stock' => 1]) }}">In-Stock Deals</a></li>
+                        <li><a href="{{ route('login') }}">My Account</a></li>
+                        <li><a href="{{ route('register') }}">Create Account</a></li>
+                        <li><a href="{{ route('home') }}#about">Why ShopEase</a></li>
                     </ul>
                 </div>
                 <div class="col-lg-3">
@@ -180,5 +196,6 @@
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script src="{{ asset('js/shopease.js') }}"></script>
+    @stack('scripts')
 </body>
 </html>

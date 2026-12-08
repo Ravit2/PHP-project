@@ -2,14 +2,19 @@
 
 declare(strict_types=1);
 
+use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\OrderController;
+use App\Http\Controllers\Admin\ProductController;
 use App\Http\Controllers\Auth\AuthController;
+use App\Http\Controllers\HomeController;
+use App\Http\Controllers\ShopController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('welcome');
-})->name('home');
+// Public Storefront Routes
+Route::get('/', [HomeController::class, 'index'])->name('home');
+Route::get('/shop', [ShopController::class, 'index'])->name('shop.index');
+Route::get('/products/{product:slug}', [ShopController::class, 'show'])->name('shop.show');
 
 // Guest Authentication Routes
 Route::middleware('guest')->group(function (): void {
@@ -32,6 +37,17 @@ Route::prefix('admin')
     ->group(function (): void {
         Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
+        // Categories CRUD
+        Route::resource('categories', CategoryController::class)->except(['show']);
+
+        // Products CRUD & Gallery Image Management
+        Route::resource('products', ProductController::class)->except(['show']);
+        Route::patch('/products/{product}/images/{image}/primary', [ProductController::class, 'setPrimaryImage'])
+            ->name('products.images.primary');
+        Route::delete('/products/{product}/images/{image}', [ProductController::class, 'destroyImage'])
+            ->name('products.images.destroy');
+
+        // Orders Management
         Route::get('/orders', [OrderController::class, 'index'])->name('orders.index');
         Route::get('/orders/{order}', [OrderController::class, 'show'])->name('orders.show');
         Route::patch('/orders/{order}/status', [OrderController::class, 'updateStatus'])->name('orders.update-status');
